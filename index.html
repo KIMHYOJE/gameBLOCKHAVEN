@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071018" />
+    <meta name="description" content="RIVERLINE OPS - 오리지널 2D 탑다운 AI 배틀로얄" />
+    <title>RIVERLINE OPS // AI BATTLE ROYALE</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Riverline Ops 홈">
+          <span class="brand-mark">RO</span>
+          <span><strong>RIVERLINE OPS</strong><small>AI BATTLE ROYALE // SECTOR 07</small></span>
+        </a>
+        <div class="topbar-right"><span class="live-dot"></span><span>LOCAL COMBAT SIM // 21 OPERATORS</span><button id="sound-toggle" class="icon-button" type="button">SFX ON</button></div>
+      </header>
+
+      <main class="layout">
+        <section class="play-area">
+          <div class="section-kicker">// RIVERLINE TEST RANGE · ORIGINAL IP</div>
+          <div class="game-shell">
+            <div id="game-container" class="game-container"></div>
+            <div id="hud" class="hud hidden" aria-live="polite">
+              <div class="hud-top">
+                <div class="hud-stat"><span>TIME</span><strong id="hud-time">5:00</strong></div>
+                <div class="hud-stat alive"><span>ALIVE</span><strong id="hud-alive">21</strong></div>
+                <div class="hud-stat kills"><span>KILLS</span><strong id="hud-kills">00</strong></div>
+                <div class="hud-stat zone"><span id="hud-zone">ZONE PHASE 1 · 790M</span><strong id="hud-vehicle">ON FOOT</strong></div>
+                <div class="hud-actions"><button id="fullscreen-button" class="fullscreen-button" type="button">FULLSCREEN</button><button id="pause-button" class="pause-button" type="button">Ⅱ</button></div>
+              </div>
+              <div class="hud-bottom">
+                <div class="health-panel"><div class="bar-label"><span>HP</span><b id="hud-hp">100 / 100</b></div><div class="health-bar"><i id="hud-hp-bar"></i></div><small id="hud-armor">VEST 0 · HELM 0</small></div>
+                <div class="weapon-panel"><span>PRIMARY WEAPON</span><strong id="hud-weapon">M-9</strong><b id="hud-ammo">12 / 24</b></div>
+                <div class="inventory-panel"><span>FIELD KIT</span><b id="hud-inventory">H0  A0  B1  KIT 0  G 0</b></div>
+              </div>
+              <div id="hud-message" class="hud-message"></div>
+            </div>
+            <div id="pause-card" class="game-card pause-card hidden"><span class="section-kicker">// SIGNAL PAUSED</span><h2>전투 일시정지</h2><p>전장은 멈췄습니다. 다시 작전에 복귀하세요.</p><button id="resume-button" class="primary-button" type="button">작전 재개</button></div>
+            <div id="result-card" class="game-card result-card hidden"><span class="section-kicker">// MATCH COMPLETE</span><h2 id="result-title">LAST OPERATOR STANDING</h2><div class="result-status" id="result-status">VICTORY</div><div class="result-score"><span id="result-score">0</span><small>PTS</small></div><div class="result-stats"><div><span>PLACEMENT</span><strong id="result-placement">#1</strong></div><div><span>KILLS</span><strong id="result-kills">0</strong></div><div><span>TIME</span><strong id="result-time">0:00</strong></div></div><div class="result-actions"><button id="retry-button" class="primary-button" type="button">다시 출격</button><button id="menu-button" class="secondary-button" type="button">작전실</button></div></div>
+          </div>
+          <div class="keyboard-hint"><span><b>WASD</b> 이동</span><span><b>MOUSE</b> 조준 / 사격</span><span><b>R</b> 재장전</span><span><b>E / F</b> 줍기·탑승</span><span><b>H</b> 회복 · <b>B</b> 부스트</span><span><b>G</b> 투척</span></div>
+        </section>
+
+        <aside class="control-panel">
+          <div id="menu-panel" class="panel-view">
+            <div class="hero-copy"><span class="section-kicker">// SINGLE OPERATOR SIMULATION</span><h1>강을 건너<br /><em>끝까지 살아남아라.</em></h1><p>강과 다리, 선착장과 군사시설로 나뉜 전장에 20명의 AI 오퍼레이터가 투입됩니다. 루팅하고, 보급품을 차지하고, 축소되는 안전구역 안에서 마지막 생존자가 되세요.</p><div class="hero-pills"><span>21 OPERATORS</span><span>AI COMBATANTS</span><span>RIVER / BRIDGES / VEHICLES</span></div><div class="hero-proof"><i class="proof-dot"></i><strong>직접 운전 가능한 차량과 보트</strong><small>5:00 MATCH SIM</small></div></div>
+            <div class="mission-section"><div class="section-title-row"><span class="section-kicker">01 / MISSION BRIEF</span><span id="seed-label" class="seed-label">DAILY SEED</span></div><div class="mission-grid"><div><strong>20</strong><small>AI BOTS</small></div><div><strong>4</strong><small>LOOT TIERS</small></div><div><strong>2</strong><small>VEHICLE TYPES</small></div><div><strong>∞</strong><small>ROUTES</small></div></div><ul class="brief-list"><li>다리 또는 보트로 강을 돌파</li><li>보급 상자는 강력하지만 위치가 노출됨</li><li>초급·중급·정예 AI가 전투와 루팅을 수행</li></ul></div>
+            <div class="loadout-section"><div class="section-title-row"><span class="section-kicker">02 / FIELD LOADOUT</span><span class="seed-label">RANGER // SOLO</span></div><div class="loadout-list"><span><i class="swatch weapon"></i>11+ fictional weapons</span><span><i class="swatch armor"></i>Helmet / Vest / Pack</span><span><i class="swatch heal"></i>Med kit / Boost / Grenade</span><span><i class="swatch vehicle"></i>Car / Boat / Fuel</span></div></div>
+            <button id="start-button" class="start-button" type="button"><span>작전 시작</span><b>ENTER ↵</b></button><p class="microcopy">무기와 보급품은 매치 시드에 따라 배치됩니다.</p>
+          </div>
+        </aside>
+      </main>
+      <footer class="footer"><span>RIVERLINE OPS v0.2</span><span>ORIGINAL AI BATTLE ROYALE</span><span>© 2026 SECTOR 07</span></footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
