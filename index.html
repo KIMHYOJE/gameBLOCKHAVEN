@@ -3,56 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#071018" />
-    <meta name="description" content="RIVERLINE OPS - 오리지널 2D 탑다운 AI 배틀로얄" />
-    <title>RIVERLINE OPS // AI BATTLE ROYALE</title>
+    <meta name="theme-color" content="#11181a" />
+    <meta name="description" content="나만의 섬에서 채집하고 제작하며 밤을 버티는 복셀 생존 게임" />
+    <title>MOSSCRAFT // SURVIVAL</title>
   </head>
   <body>
     <div id="app">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Riverline Ops 홈">
-          <span class="brand-mark">RO</span>
-          <span><strong>RIVERLINE OPS</strong><small>AI BATTLE ROYALE // SECTOR 07</small></span>
-        </a>
-        <div class="topbar-right"><span class="live-dot"></span><span>LOCAL COMBAT SIM // 21 OPERATORS</span><button id="sound-toggle" class="icon-button" type="button">SFX ON</button></div>
+        <a class="brand" href="./" aria-label="Mosscraft 홈"><span class="brand-mark">MC</span><span><strong>MOSSCRAFT</strong><small>SURVIVAL // SEASON 01</small></span></a>
+        <div id="session-chip" class="session-chip hidden"><span id="session-avatar" class="avatar"></span><strong id="session-name">PLAYER</strong><button id="logout-button" type="button">로그아웃</button></div>
       </header>
 
-      <main class="layout">
-        <section class="play-area">
-          <div class="section-kicker">// RIVERLINE TEST RANGE · ORIGINAL IP</div>
-          <div class="game-shell">
-            <div id="game-container" class="game-container"></div>
-            <div id="hud" class="hud hidden" aria-live="polite">
-              <div class="hud-top">
-                <div class="hud-stat"><span>TIME</span><strong id="hud-time">5:00</strong></div>
-                <div class="hud-stat alive"><span>ALIVE</span><strong id="hud-alive">21</strong></div>
-                <div class="hud-stat kills"><span>KILLS</span><strong id="hud-kills">00</strong></div>
-                <div class="hud-stat zone"><span id="hud-zone">ZONE PHASE 1 · 790M</span><strong id="hud-vehicle">ON FOOT</strong></div>
-                <div class="hud-actions"><button id="fullscreen-button" class="fullscreen-button" type="button">FULLSCREEN</button><button id="pause-button" class="pause-button" type="button">Ⅱ</button></div>
-              </div>
-              <div class="hud-bottom">
-                <div class="health-panel"><div class="bar-label"><span>HP</span><b id="hud-hp">100 / 100</b></div><div class="health-bar"><i id="hud-hp-bar"></i></div><small id="hud-armor">VEST 0 · HELM 0</small></div>
-                <div class="weapon-panel"><span>PRIMARY WEAPON</span><strong id="hud-weapon">M-9</strong><b id="hud-ammo">12 / 24</b></div>
-                <div class="inventory-panel"><span>FIELD KIT</span><b id="hud-inventory">H0  A0  B1  KIT 0  G 0</b></div>
-              </div>
-              <div id="hud-message" class="hud-message"></div>
-            </div>
-            <div id="pause-card" class="game-card pause-card hidden"><span class="section-kicker">// SIGNAL PAUSED</span><h2>전투 일시정지</h2><p>전장은 멈췄습니다. 다시 작전에 복귀하세요.</p><button id="resume-button" class="primary-button" type="button">작전 재개</button></div>
-            <div id="result-card" class="game-card result-card hidden"><span class="section-kicker">// MATCH COMPLETE</span><h2 id="result-title">LAST OPERATOR STANDING</h2><div class="result-status" id="result-status">VICTORY</div><div class="result-score"><span id="result-score">0</span><small>PTS</small></div><div class="result-stats"><div><span>PLACEMENT</span><strong id="result-placement">#1</strong></div><div><span>KILLS</span><strong id="result-kills">0</strong></div><div><span>TIME</span><strong id="result-time">0:00</strong></div></div><div class="result-actions"><button id="retry-button" class="primary-button" type="button">다시 출격</button><button id="menu-button" class="secondary-button" type="button">작전실</button></div></div>
-          </div>
-          <div class="keyboard-hint"><span><b>WASD</b> 이동</span><span><b>MOUSE</b> 조준 / 사격</span><span><b>R</b> 재장전</span><span><b>E / F</b> 줍기·탑승</span><span><b>H</b> 회복 · <b>B</b> 부스트</span><span><b>G</b> 투척</span></div>
+      <main>
+        <section id="login-screen" class="login-screen">
+          <div class="login-copy"><div class="eyebrow"><i></i> SINGLE PLAYER · WORLD 07</div><h1>오늘 밤을<br /><em>버텨라.</em></h1><p>나무를 캐고, 돌을 모으고, 작은 집을 지으세요. 해가 지면 섬에 무언가가 나타납니다.</p><div class="promise-row"><span><b>∞</b> 자유 건축</span><span><b>☾</b> 밤의 위협</span><span><b>⌁</b> 자동 저장</span></div><div class="login-landscape" aria-hidden="true"><div class="moon"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="campfire"><i></i><b></b><em></em></div><div class="pine pine-a"></div><div class="pine pine-b"></div></div></div>
+          <div class="login-panel"><div class="panel-label"><span>WORLD ACCESS</span><b>LOCAL SAVE</b></div><h2>생존자 등록</h2><p>닉네임을 정하면 월드가 이 기기에 저장됩니다.</p><form id="login-form"><label for="nickname-input">생존자 이름</label><input id="nickname-input" maxlength="12" minlength="2" placeholder="예: 밤톨이" autocomplete="nickname" required /><button class="start-button" type="submit"><span>섬에 입장하기</span><b>ENTER ↵</b></button></form><small class="privacy-note">로그인 계정 없이 바로 플레이합니다.</small></div>
         </section>
 
-        <aside class="control-panel">
-          <div id="menu-panel" class="panel-view">
-            <div class="hero-copy"><span class="section-kicker">// SINGLE OPERATOR SIMULATION</span><h1>강을 건너<br /><em>끝까지 살아남아라.</em></h1><p>강과 다리, 선착장과 군사시설로 나뉜 전장에 20명의 AI 오퍼레이터가 투입됩니다. 루팅하고, 보급품을 차지하고, 축소되는 안전구역 안에서 마지막 생존자가 되세요.</p><div class="hero-pills"><span>21 OPERATORS</span><span>AI COMBATANTS</span><span>RIVER / BRIDGES / VEHICLES</span></div><div class="hero-proof"><i class="proof-dot"></i><strong>직접 운전 가능한 차량과 보트</strong><small>5:00 MATCH SIM</small></div></div>
-            <div class="mission-section"><div class="section-title-row"><span class="section-kicker">01 / MISSION BRIEF</span><span id="seed-label" class="seed-label">DAILY SEED</span></div><div class="mission-grid"><div><strong>20</strong><small>AI BOTS</small></div><div><strong>4</strong><small>LOOT TIERS</small></div><div><strong>2</strong><small>VEHICLE TYPES</small></div><div><strong>∞</strong><small>ROUTES</small></div></div><ul class="brief-list"><li>다리 또는 보트로 강을 돌파</li><li>보급 상자는 강력하지만 위치가 노출됨</li><li>초급·중급·정예 AI가 전투와 루팅을 수행</li></ul></div>
-            <div class="loadout-section"><div class="section-title-row"><span class="section-kicker">02 / FIELD LOADOUT</span><span class="seed-label">RANGER // SOLO</span></div><div class="loadout-list"><span><i class="swatch weapon"></i>11+ fictional weapons</span><span><i class="swatch armor"></i>Helmet / Vest / Pack</span><span><i class="swatch heal"></i>Med kit / Boost / Grenade</span><span><i class="swatch vehicle"></i>Car / Boat / Fuel</span></div></div>
-            <button id="start-button" class="start-button" type="button"><span>작전 시작</span><b>ENTER ↵</b></button><p class="microcopy">무기와 보급품은 매치 시드에 따라 배치됩니다.</p>
+        <section id="game-screen" class="game-screen hidden">
+          <div class="game-heading"><div><div class="eyebrow"><i></i> ISLAND 07 · MOSS VALLEY</div><h2>생존 기록 <span id="day-label">DAY 01</span></h2></div><div class="heading-actions"><button id="save-button" class="utility-button" type="button">저장 <small>CTRL+S</small></button><button id="new-world-button" class="utility-button" type="button">새 섬</button></div></div>
+          <div class="game-layout">
+            <section class="world-card"><div class="world-bar"><span><i></i> LIVE ISLAND</span><span id="world-time">DAYLIGHT</span><span id="save-state">AUTO SAVED</span></div><div class="canvas-frame"><canvas id="world-canvas" width="960" height="560" aria-label="복셀 생존 게임 화면"></canvas><div class="canvas-help">WASD 이동 · 클릭 건축 · 우클릭 채집 · J 공격</div></div><div class="world-footer"><div><span>DAY CYCLE</span><strong id="cycle-value">68%</strong></div><div class="cycle-track"><i id="cycle-fill"></i></div><div id="world-message">자원을 모아 첫 번째 쉼터를 지어보세요.</div></div></section>
+            <aside class="hud-panel">
+              <section class="hud-card survival-card"><div class="hud-card-title"><span>생존 상태</span><b id="danger-label">SAFE</b></div><div class="meter-line"><span>HEALTH</span><strong id="health-value">100</strong></div><div class="meter"><i id="health-fill" class="health"></i></div><div class="meter-line"><span>HUNGER</span><strong id="hunger-value">100</strong></div><div class="meter"><i id="hunger-fill" class="hunger"></i></div><div class="survival-tip" id="survival-tip">해가 지기 전에 나무를 모으세요.</div></section>
+              <section class="hud-card"><div class="hud-card-title"><span>가방</span><b>1–5 선택</b></div><div id="inventory" class="inventory"></div></section>
+              <section class="hud-card craft-card"><div class="hud-card-title"><span>제작</span><b>WORKBENCH</b></div><button class="craft-button" data-craft="plank" type="button"><span class="craft-icon plank-icon"></span><span><strong>나무 판자 ×4</strong><small>나무 1개 필요</small></span><b>Q</b></button><button class="craft-button" data-craft="torch" type="button"><span class="craft-icon torch-icon"></span><span><strong>횃불 ×3</strong><small>나무 1 · 돌 1 필요</small></span><b>E</b></button><button class="craft-button" data-craft="berry" type="button"><span class="craft-icon berry-icon"></span><span><strong>열매 먹기</strong><small>허기 +25</small></span><b>SPACE</b></button></section>
+              <section class="hud-card mission-card"><div class="hud-card-title"><span>오늘의 생존 목표</span><b id="mission-count">0 / 3</b></div><h3 id="mission-title">첫 번째 쉼터</h3><p id="mission-copy">블록을 3개 놓아 안전한 공간을 만드세요.</p><div class="mission-track"><i id="mission-fill"></i></div></section>
+              <section class="hud-card controls-card"><div class="hud-card-title"><span>조작</span><b>READY</b></div><div><kbd>WASD</kbd> 이동 <kbd>CLICK</kbd> 건축</div><div><kbd>R-CLICK</kbd> 채집 <kbd>J</kbd> 공격</div><div><kbd>Q / E</kbd> 제작 <kbd>SPACE</kbd> 먹기</div></section>
+            </aside>
           </div>
-        </aside>
+        </section>
       </main>
-      <footer class="footer"><span>RIVERLINE OPS v0.2</span><span>ORIGINAL AI BATTLE ROYALE</span><span>© 2026 SECTOR 07</span></footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <footer class="footer"><span>MOSSCRAFT v0.1</span><span>SURVIVE THE NIGHT</span><span>© 2026 MOSS VALLEY</span></footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
