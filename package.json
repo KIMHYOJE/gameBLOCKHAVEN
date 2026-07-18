@@ -1,5 +1,5 @@
 {
-  "name": "mosscraft-survival",
+  "name": "blockhaven",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -8,8 +8,13 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
+  "dependencies": {
+    "firebase": "^12.16.0",
+    "phaser": "^3.90.0"
+  },
   "devDependencies": {
+    "@types/node": "^22.15.0",
     "typescript": "^5.8.3",
-    "vite": "^7.3.6"
+    "vite": "^7.0.0"
   }
 }
